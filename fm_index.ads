@@ -17,7 +17,8 @@ package FM_Index with SPARK_Mode is
    -- C[c] stores the total number of text characters strictly smaller than c
    type C_Array is array (Text_Character) of Index_Range;
    
-   -- Occ[c, pos] stores occurrences of character c in the BWT up to pos
+   -- Occ[c, pos] stores occurrences of character c in the BWT up to pos;
+   -- for pos beyond the text length it keeps the total count of c
    type Occ_Array is array (Text_Character, Index_Range) of Index_Range;
    
    type Pattern_String is array (Positive range <>) of Text_Character;

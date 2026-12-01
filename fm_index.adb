@@ -21,7 +21,9 @@ package body FM_Index with SPARK_Mode is
       First := C (Ch) + 1;
       
       if Ch = Text_Character'Last then
-         Last := Max_Text_Size;
+         --  No larger character exists: the interval ends after the last
+         --  occurrence of Ch (Occ at Max_Text_Size is the total count).
+         Last := C (Ch) + Occ (Ch, Max_Text_Size);
       else
          Last := C (Text_Character'Succ (Ch));
       end if;
